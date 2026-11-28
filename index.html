@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiran Kumar Saradhi – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#163f2b;--deep:#2c6847;--sage:#86b890;--mist:#b9dbbd;--mint:#eaf7dc;--ink:#0e281a;
+--d:'Bricolage Grotesque','Arial Black',sans-serif;--b:'DM Sans',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+html.lock,html.lock body{overflow:hidden}
+body{background:#0b2418;color:var(--mint);font-family:var(--b);line-height:1.5;overflow-x:hidden}
+.pre{position:fixed;inset:0;z-index:99;background:var(--forest);display:grid;place-items:center;font:800 clamp(3rem,16vw,9rem)/1 var(--d)}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 22px;border-radius:60px;background:rgba(10,36,22,.45);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.3);width:max-content;max-width:94vw}
+nav b{font:800 1rem var(--d)}
+nav a{padding:10px 20px;border-radius:40px;background:var(--mint);color:var(--forest);text-decoration:none;font-weight:500;font-size:.88rem}
+/* stage */
+.stage{height:100vh;position:relative;overflow:hidden;background:radial-gradient(circle at 85% 8%,var(--deep),#0b2418 70%)}
+.layer{position:absolute;inset:0}
+.tile{background:url(assets/images/me.jpg) center top/cover,linear-gradient(160deg,#2c6847,#86b890 55%,#eaf7dc);will-change:transform,clip-path}
+.ov{position:absolute;inset:0;z-index:5;padding:0 6vw 9vh;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;background:linear-gradient(0deg,rgba(6,24,14,.82),transparent 55%)}
+.ov h1{font:800 clamp(2.8rem,12vw,9rem)/.92 var(--d);letter-spacing:-.04em;color:#fff}
+.role{font-size:clamp(1rem,2.6vw,1.4rem);margin-bottom:12px;color:var(--mist)}
+.role b{font-weight:500;color:#fff;border-bottom:2px solid var(--sage)}
+.tap{pointer-events:auto;margin-top:22px;align-self:flex-start;padding:15px 26px;border-radius:50px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font:800 .9rem var(--d);cursor:pointer;animation:pl 2s ease-in-out infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.lab{position:absolute;z-index:6;display:flex;align-items:flex-end;padding:14px;pointer-events:none;opacity:0}
+.lab div{padding:10px 14px;border-radius:16px;background:rgba(6,30,18,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.lab b{display:block;font:800 1.05rem var(--d)}
+.lab small{color:var(--mist);font-size:.78rem}
+.hint2{position:absolute;z-index:8;left:0;right:0;bottom:3vh;text-align:center;font-size:.85rem;color:var(--mist);opacity:0;pointer-events:none}
+.dots{position:absolute;z-index:9;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;opacity:0}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}
+.dots i.on{background:#fff;transform:scale(1.5)}
+/* panels */
+.pn{z-index:7;visibility:hidden;pointer-events:none;padding:13vh 7vw 6vh;display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:hidden}
+.pn h2{font:800 clamp(2rem,8vw,4.6rem)/1 var(--d);letter-spacing:-.035em}
+.pn p{max-width:50ch;font-size:1rem}
+.p0{background:linear-gradient(160deg,#1c5a3b,#0c3623)}
+.p1{background:linear-gradient(160deg,#1f6b63,#0c3a3c)}
+.p2{background:linear-gradient(160deg,#f4fbea,#cfe9c8);color:var(--ink)}
+.p3{background:linear-gradient(160deg,#6aa478,#3b7852)}
+.p4{background:linear-gradient(160deg,#163f2b,#09210f)}
+.p5{background:radial-gradient(circle at 70% 20%,#fff,#e6f6d9 55%,#cfe9c8);color:var(--ink)}
+.me{width:clamp(84px,18vw,170px);aspect-ratio:1;border-radius:50%;background:url(assets/images/me.jpg) center top/cover,linear-gradient(150deg,#fff,var(--sage));box-shadow:0 14px 34px rgba(0,0,0,.35);display:grid;place-items:center;font-size:.72rem;text-align:center;color:var(--forest)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips i{font-style:normal;padding:8px 15px;border-radius:30px;font-size:.85rem;font-weight:500;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38)}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.04)),rgba(6,36,22,.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 28px rgba(0,0,0,.25);border-radius:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .glass{padding:18px}
+.grid h4,.svc h4,.st h4{font:800 1.15rem var(--d);margin-bottom:4px}
+.grid p{font-size:.9rem;color:var(--mist)}
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 7vw 12px 4px;margin-right:-7vw}
+.row .g{flex:0 0 min(74vw,300px);scroll-snap-align:start;padding:18px;border-radius:22px;cursor:pointer;background:rgba(255,255,255,.7);border:1px solid #fff;box-shadow:0 10px 26px rgba(14,40,26,.15)}
+.row .sw{height:84px;border-radius:14px;margin-bottom:12px}
+.row h4{font:800 1.1rem var(--d);margin-bottom:4px}
+.row p{font-size:.88rem;color:#2f4d3c}
+.open{display:inline-block;margin-top:8px;font:800 .78rem var(--d);color:var(--forest)}
+.svc{padding:16px 0;border-top:1px solid rgba(255,255,255,.35)}
+.svc p{color:#e4f4de;font-size:.95rem}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.st b{display:block;font:800 clamp(3.4rem,14vw,6rem)/.9 var(--d);color:transparent;-webkit-text-stroke:2px var(--sage);letter-spacing:-.05em}
+.st p{font-size:.9rem;color:var(--mist)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:15px 26px;border-radius:50px;font:800 .9rem var(--d);text-decoration:none;color:var(--ink);background:rgba(255,255,255,.75);border:1px solid #fff;box-shadow:0 8px 20px rgba(14,40,26,.15)}
+.btn.m{background:var(--forest);color:var(--mint);border-color:var(--forest)}
+footer{padding:22px 6vw;background:#0b2418;color:var(--mist);font-size:.85rem}
+@media(min-width:900px){
+ .pn{padding:14vh 9vw 6vh}
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .steps{grid-template-columns:repeat(4,1fr)}
+ .row .g{flex-basis:340px}.row .sw{height:120px}
+ .pn p{font-size:1.15rem}
+}
+/* project popup */
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:5vw;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s;touch-action:none}
+.modal.on{visibility:visible;opacity:1}
+.mbg{position:absolute;inset:0;background:rgba(6,26,16,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mp{position:relative;width:min(92vw,520px);max-height:88vh;overflow:auto;touch-action:pan-y;padding:22px;border-radius:30px;color:var(--mint);background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.04)),rgba(6,36,22,.62);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 30px 80px rgba(2,14,8,.6);transform:translateY(60px) scale(.94);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.modal.on .mp{transform:none}
+.msw{height:150px;border-radius:20px;margin-bottom:18px}
+.mp h3{font:800 clamp(1.5rem,6vw,2.2rem)/1.05 var(--d);margin-bottom:8px}
+.mp p{margin-bottom:14px;color:#dff0d8}
+.mp .chips{margin-bottom:6px}
+.mp .btn{margin-top:14px}
+.mx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.2);color:var(--mint);font-size:1.3rem;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.tap{animation:none}}
+</style>
+</head>
+<body>
+<div class="pre"><span id="pc">0</span>%</div>
+<nav><b>Kiran</b><a href="mailto:you@example.com">Hire me</a></nav>
+
+<section class="stage" id="stage">
+  <div class="ov" id="ov">
+    <p class="role">Student developer building <b id="rt">AI projects</b></p>
+    <h1>Kiran Kumar<br>Saradhi</h1>
+    <button class="tap" id="tap">Tap to break the frame</button>
+  </div>
+
+  <section class="layer pn p0"><div class="c me">Add<br>me.jpg</div><h2 class="c">Hi, I'm Kiran</h2>
+    <p class="c">B.Tech CSE student at Vignan's Lara Institute of Technology &amp; Science, Chebrolu. I build practical tools, from exam-prep apps to counselling portals that real students use.</p>
+    <div class="c chips"><i>B.Tech CSE</i><i>Chebrolu, Andhra Pradesh</i><i>Open to internships</i></div></section>
+
+  <section class="layer pn p1"><h2 class="c">What I work with</h2>
+    <div class="grid">
+      <div class="c glass"><h4>AI &amp; ML</h4><p>Models in Python, turned into usable tools.</p></div>
+      <div class="c glass"><h4>Python &amp; Java</h4><p>Clean programs, from CLI to full apps.</p></div>
+      <div class="c glass"><h4>DSA</h4><p>Arrays, trees, graphs, dynamic programming.</p></div>
+      <div class="c glass"><h4>Linux &amp; Security</h4><p>Command line, setup, security basics.</p></div>
+    </div></section>
+
+  <section class="layer pn p2"><h2 class="c">Things I've built</h2>
+    <div class="c row">
+      <div class="g" role="button" tabindex="0" data-title="AP ECET Counselling Portal" data-desc="A web app that helps AP ECET students explore colleges, branches and options during counselling. Built to load fast and work well on phones." data-tags="Web app|College data|Mobile-first" data-link=""><div class="sw" style="background:linear-gradient(135deg,#2c6847,#86b890)"></div><h4>AP ECET Counselling Portal</h4><p>Explore colleges, branches and options.</p><span class="open">Tap to open</span></div>
+      <div class="g" role="button" tabindex="0" data-title="Exam Quiz Apps" data-desc="Single-file HTML mock tests for ECET and NEET preparation. Open the file on any phone and start practising, no install needed." data-tags="HTML|JavaScript|Mock tests" data-link=""><div class="sw" style="background:linear-gradient(135deg,#86b890,#eaf7dc)"></div><h4>Exam Quiz Apps</h4><p>Mock tests for ECET and NEET prep.</p><span class="open">Tap to open</span></div>
+      <div class="g" role="button" tabindex="0" data-title="This Portfolio" data-desc="A photo that breaks into frames, each one opening to show a different part of my work. Built with GSAP and Lenis." data-tags="GSAP|Lenis|CSS" data-link=""><div class="sw" style="background:linear-gradient(135deg,#163f2b,#6aa478)"></div><h4>This Portfolio</h4><p>Photo-to-frames scroll design.</p><span class="open">Tap to open</span></div>
+      <div class="g" role="button" tabindex="0" data-title="Your next project" data-desc="Add your project story, a screenshot and a live link here. Fill the data-link attribute on this card to show a Visit button." data-tags="Idea|Build|Launch" data-link=""><div class="sw" style="background:linear-gradient(135deg,#b9dbbd,#fff)"></div><h4>Your next project</h4><p>Replace with your next build.</p><span class="open">Tap to open</span></div>
+    </div></section>
+
+  <section class="layer pn p3"><h2 class="c">What I can build for you</h2>
+    <div class="c svc"><h4>Exam-prep apps</h4><p>Quiz and mock-test apps for ECET, NEET and other exams.</p></div>
+    <div class="c svc"><h4>Websites</h4><p>Portfolio and small-business sites that look great on phones.</p></div>
+    <div class="c svc"><h4>AI and ML mini projects</h4><p>Python models turned into simple, usable tools.</p></div></section>
+
+  <section class="layer pn p4"><h2 class="c">How I build</h2>
+    <div class="steps">
+      <div class="c st"><b>01</b><h4>Idea</h4><p>We talk about what you need and who will use it.</p></div>
+      <div class="c st"><b>02</b><h4>Design</h4><p>Clean layouts that look good on phones first.</p></div>
+      <div class="c st"><b>03</b><h4>Build</h4><p>Fast, lightweight code with smooth animation.</p></div>
+      <div class="c st"><b>04</b><h4>Launch</h4><p>Hosted free, shared as a link, ready to use.</p></div>
+    </div></section>
+
+  <section class="layer pn p5"><h2 class="c">Let's build something</h2>
+    <p class="c">Open for internships and freelance projects. Message me and I'll reply soon.</p>
+    <div class="c btns"><a class="btn m" href="mailto:you@example.com">Email me</a><a class="btn" href="https://wa.me/910000000000">WhatsApp</a><a class="btn" href="https://github.com/">GitHub</a><a class="btn" href="https://linkedin.com/">LinkedIn</a></div></section>
+
+  <div class="hint2" id="hint2">Scroll to open each frame</div>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+<footer>© 2026 Kiran Kumar Saradhi</footer>
+
+<div class="modal" aria-hidden="true">
+  <div class="mbg"></div>
+  <div class="mp" role="dialog" aria-modal="true">
+    <button class="mx" aria-label="Close">×</button>
+    <div class="msw"></div><h3></h3><p></p><div class="chips"></div>
+    <a class="btn m go" target="_blank" rel="noopener">Visit project</a>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ---------- geometry: the photo is cut into a grid of frames ---------- */
+var stage = document.getElementById('stage');
+var portrait = innerHeight > innerWidth;
+var COLS = portrait ? 2 : 3, ROWS = portrait ? 3 : 2, N = 6, GAP = 12, RAD = 22;
+var FR = [['About', 'Who I am'], ['Skills', 'What I work with'], ['Projects', 'Things I built'], ['Services', 'How I can help'], ['Process', 'How I build'], ['Contact', 'Say hello']];
+var panels = [].slice.call(document.querySelectorAll('.pn'));
+
+/* clip-path for frame i. e = 0 shows the frame cell, e = 1 fills the screen. Percent + px, so it survives resizing */
+function clip(el, i, e, g, rad) {
+  var c = i % COLS, r = Math.floor(i / COLS), k = 1 - e;
+  var L = c * 100 / COLS, T = r * 100 / ROWS, R = 100 - (c + 1) * 100 / COLS, B = 100 - (r + 1) * 100 / ROWS;
+  function side(p) { return 'calc(' + (p * k) + '% + ' + (g * k) + 'px)'; }
+  el.style.clipPath = 'inset(' + side(T) + ' ' + side(R) + ' ' + side(B) + ' ' + side(L) + ' round ' + (rad * k) + 'px)';
+}
+
+var tiles = [], labs = [];
+FR.forEach(function (f, i) {
+  var c = i % COLS, r = Math.floor(i / COLS);
+  var t = document.createElement('div');
+  t.className = 'layer tile';
+  t.style.transformOrigin = ((c + .5) * 100 / COLS) + '% ' + ((r + .5) * 100 / ROWS) + '%';
+  clip(t, i, 0, 0, 0);
+  stage.insertBefore(t, document.getElementById('ov'));
+  tiles.push(t);
+  var l = document.createElement('div');
+  l.className = 'lab';
+  l.style.cssText = 'left:' + (c * 100 / COLS) + '%;top:' + (r * 100 / ROWS) + '%;width:' + (100 / COLS) + '%;height:' + (100 / ROWS) + '%';
+  l.innerHTML = '<div><b>' + f[0] + '</b><small>' + f[1] + '</small></div>';
+  stage.appendChild(l);
+  labs.push(l);
+});
+panels.forEach(function (p, i) { clip(p, i, 0, GAP, RAD); });
+window.__fr = { clip: clip, GAP: GAP, RAD: RAD, tiles: tiles, panels: panels };
+if ((innerHeight > innerWidth) !== portrait) location.reload();
+addEventListener('resize', function () { if ((innerHeight > innerWidth) !== portrait) location.reload(); });
+</script>
+
+<script>
+/* ---------- motion ---------- */
+gsap.registerPlugin(ScrollTrigger);
+var lenis = null;
+if (window.Lenis) {
+  lenis = new Lenis({ lerp: 0.09 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+}
+document.documentElement.classList.add('lock');
+var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* loader */
+var cnt = { v: 0 };
+gsap.to(cnt, { v: 100, duration: still ? .1 : 1, ease: 'power2.inOut',
+  onUpdate: function () { pc.textContent = Math.round(cnt.v); },
+  onComplete: function () {
+    gsap.to('.pre', { yPercent: -100, duration: .7, ease: 'power4.inOut' });
+    gsap.from('.ov h1,.ov .role,.tap', { y: 40, opacity: 0, stagger: .1, duration: .9, ease: 'power3.out', delay: .3 });
+  } });
+
+/* role rotator */
+var roles = ['AI projects', 'web apps', 'exam-prep tools', 'secure systems'], ri = 0;
+var rot = setInterval(function () {
+  gsap.to('#rt', { opacity: 0, y: -8, duration: .25, onComplete: function () {
+    rt.textContent = roles[++ri % roles.length];
+    gsap.fromTo('#rt', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .25 }); } });
+}, 2200);
+
+/* ---------- 1. click: the photo breaks into frames ---------- */
+var broken = false;
+function unlock() {
+  document.documentElement.classList.remove('lock');
+  if (lenis) lenis.start();
+  ScrollTrigger.refresh();
+  gsap.to('#hint2,#dots', { opacity: 1, duration: .6 });
+}
+function breakIt() {
+  if (broken) return;
+  broken = true; clearInterval(rot);
+  removeEventListener('wheel', intent); removeEventListener('touchmove', intent); removeEventListener('keydown', intent);
+  var p = { g: 0, r: 0 };
+  function upd() { tiles.forEach(function (t, i) { clip(t, i, 0, p.g, p.r); }); }
+  if (still) { p.g = GAP; p.r = RAD; upd(); gsap.set('.ov', { opacity: 0 }); gsap.set('.lab', { opacity: 1 }); unlock(); return; }
+  var tl = gsap.timeline({ onComplete: unlock });
+  tl.to('.ov', { opacity: 0, duration: .35 }, 0)
+    .to(tiles, { x: 6, duration: .04, repeat: 5, yoyo: true, ease: 'none' }, 0)
+    .to(tiles, { x: 0, duration: .05 }, .26)
+    .to(p, { g: GAP, r: RAD, duration: .6, ease: 'power3.out', onUpdate: upd }, .2);
+  tiles.forEach(function (t, i) {
+    var c = i % COLS, r = Math.floor(i / COLS);
+    var dx = (c + .5) / COLS - .5, dy = (r + .5) / ROWS - .5;
+    tl.to(t, { xPercent: dx * 40, yPercent: dy * 40, rotation: gsap.utils.random(-6, 6), rotationX: gsap.utils.random(-14, 14), rotationY: gsap.utils.random(-14, 14), scale: .93, transformPerspective: 900, duration: .28, ease: 'power2.out' }, .08 + i * .03)
+      .to(t, { xPercent: 0, yPercent: 0, rotation: 0, rotationX: 0, rotationY: 0, scale: 1, duration: .9, ease: 'elastic.out(1,.55)' }, .38 + i * .04);
+  });
+  tl.to('.lab', { opacity: 1, y: 0, stagger: .08, duration: .5 }, .7);
+}
+function intent(e) { if (e.type === 'keydown' && ['ArrowDown', ' ', 'PageDown'].indexOf(e.key) < 0) return; breakIt(); }
+document.getElementById('stage').addEventListener('click', function (e) { if (!e.target.closest('.pn')) breakIt(); });
+addEventListener('wheel', intent, { passive: true });
+addEventListener('touchmove', intent, { passive: true });
+addEventListener('keydown', intent);
+
+/* ---------- 2. scroll: each frame maximizes and shows its data ---------- */
+var UNIT = 3.4;
+var dots = [].slice.call(document.querySelectorAll('#dots i'));
+var tl = gsap.timeline({ scrollTrigger: { trigger: stage, start: 'top top', end: '+=' + (N * 240) + '%', scrub: 1, pin: true, anticipatePin: 1,
+  onUpdate: function (self) {
+    var idx = Math.min(N - 1, Math.floor(tl.time() / UNIT));
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === idx); });
+    document.getElementById('hint2').style.opacity = self.progress > .02 ? 0 : 1;
+  } } });
+
+panels.forEach(function (p, i) {
+  var o = { e: 0 }, t0 = i * UNIT;
+  function upd() {
+    clip(p, i, o.e, GAP, RAD);
+    p.style.visibility = o.e > .001 ? 'visible' : 'hidden';
+    p.style.pointerEvents = o.e > .97 ? 'auto' : 'none';
+  }
+  gsap.set(p, { opacity: 0 });
+  upd();
+  tl.to(p, { opacity: 1, duration: .35 }, t0)
+    .to(o, { e: 1, duration: 1, ease: 'power2.inOut', onUpdate: upd }, t0)
+    .fromTo(p.querySelectorAll('.c'), { y: 44, opacity: 0 }, { y: 0, opacity: 1, stagger: .1, duration: .8, ease: 'power3.out' }, t0 + .8);
+  if (i < N - 1) {
+    tl.to(o, { e: 0, duration: .9, ease: 'power2.inOut', onUpdate: upd }, t0 + 2.5)
+      .to(p, { opacity: 0, duration: .3 }, t0 + 3.1);
+  }
+});
+tl.to({}, { duration: 1.5 });
+</script>
+
+<script>
+/* ---------- project popup (works on its own) ---------- */
+(function () {
+  var modal = document.querySelector('.modal'), mp = modal.querySelector('.mp');
+  function openCard(card) {
+    mp.querySelector('.msw').style.background = card.querySelector('.sw').style.background;
+    mp.querySelector('h3').textContent = card.dataset.title;
+    mp.querySelector('p').textContent = card.dataset.desc;
+    mp.querySelector('.chips').innerHTML = card.dataset.tags.split('|').map(function (t) { return '<i>' + t + '</i>'; }).join('');
+    var go = mp.querySelector('.go');
+    go.style.display = card.dataset.link ? 'inline-block' : 'none';
+    go.href = card.dataset.link || '#';
+    modal.classList.add('on'); modal.setAttribute('aria-hidden', 'false');
+    if (window.lenis) window.lenis.stop();
+    mp.querySelector('.mx').focus();
+  }
+  function closeCard() {
+    modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true');
+    if (window.lenis) window.lenis.start();
+  }
+  document.querySelectorAll('.row .g').forEach(function (c) {
+    c.addEventListener('click', function () { openCard(c); });
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(c); } });
+  });
+  modal.querySelector('.mbg').addEventListener('click', closeCard);
+  modal.querySelector('.mx').addEventListener('click', closeCard);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCard(); });
+})();
+</script>
+</body>
+</html>
